@@ -1,0 +1,11 @@
+Station,Chainage,BS,IS,FS,Feature,Easting,Northing,Remarks
+TBM1,0,1.420,,,Kerb,,,Benchmark on kerb
+CH20,20,,1.350,,Edge,,,Edge of carriageway
+CH40,40,,1.520,,Gully,,,Standing water / blocked
+CH60,60,,1.300,,Patch,,,Patch repair
+CP1,80,1.180,,1.410,,,,Change point
+CH100,100,,1.240,,Culvert,,,Cross-road culvert inlet
+CH120,120,,1.390,,Gully,,,Slight ponding
+CH140,140,,1.150,,,,,High spot / hump
+CH160,160,,1.260,,,,,Normal crown
+TBM2,180,,,1.380,Kerb,,,Closing point

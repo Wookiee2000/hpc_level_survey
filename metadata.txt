@@ -1,0 +1,45 @@
+[general]
+name=HPC Level Survey Analyzer
+qgisMinimumVersion=3.20
+description=Enter or import Height of Plane of Collimation (HPC) level surveys, check arithmetic, plot longitudinal profiles (humps/sags/drainage assets), map survey stations, and export GeoPackage or PDF reports.
+version=1.3.2
+author=T Alwyn-Clark
+email=G7JRD@hotmail.com
+about=Designed for smaller highway maintenance and drainage investigations using level surveys. Calculates HPC, Reduced Levels (RL), gradients, flags humps and sags, plots drainage assets (gullies, culverts), and supports two-click map georeferencing, GeoPackage export, and PDF report generation.
+category=Vector
+changelog=1.3.2
+    - Hardened CSV export against spreadsheet formula injection: cells opened
+      by a tab or carriage return, or hiding =, +, - or @ behind leading
+      whitespace, now get a leading apostrophe; numbers are still untouched
+    - Import CSV and Load Sample now confirm before replacing an edited,
+      unsaved Field Book table
+    - CSV import warnings (extra fields, the 50,000-row cap) stay visible
+      through later edits until the next import or clear
+    - The shortcuts help (F1) now describes Import as replacing the table,
+      which is what it does
+    - Every modal dialog runs through the Qt5/Qt6-safe runner, keeping the
+      plugin ready for QGIS 4
+    - Faster on large field books: profile points are drawn as at most eight
+      batched scatter calls instead of one per station, table rows are
+      pre-allocated with repaints suspended during bulk updates, and CSV
+      headers are resolved once instead of per row
+    1.3.1
+    - Fixed the plugin load failure (ImportError: cannot import name
+      'HPCSurveyDialog'): the dialog and the two-click map tool are restored
+      as separate classes, so classFactory() imports cleanly again
+    1.3.0
+    - Added an Arithmetic Self-Test: 21 regression checks over the level reduction,
+      reachable from Vector > HPC Level Survey > Arithmetic Self-Test
+    - Results go to the QGIS message log (HPC Survey tab) and a summary dialog,
+      with the log level raised to warning when any check fails
+    - Self-test module carries no Qt/QGIS imports of its own and can be driven
+      outside QGIS by passing it the reduction function
+    - Added README.md covering the field-book format, the arithmetic
+      checks, the self-test and the export formats
+    1.2.1
+    - Fixed the FS+IS warning guard so a foresight following an intermediate sight
+      no longer raises a spurious 'FS without a preceding BS' warning
+    - Fixed an undefined plotting-availability flag; plotting is now detected from
+      the Figure class
+    - Added the arithmetic regression suite covering the level reduction
+
